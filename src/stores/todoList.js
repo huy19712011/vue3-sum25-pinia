@@ -10,7 +10,8 @@ export const useTodoListStore = defineStore("todoList", {
   }),
   actions: {
     addTodo(item) {
-      this.todoList.push({ item, id: this.id++, completed: false });
+      // this.todoList.push({ item, id: this.id++, completed: false });
+      this.todoList = [...this.todoList, { item, id: this.id++, completed: false }];
     },
     deleteTodo(itemId) {
       this.todoList = this.todoList.filter((object) => {
